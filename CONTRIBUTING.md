@@ -28,9 +28,9 @@ Keep `SKILL.md` short; put reusable details in `references/` rather than inflati
 
 ## Synchronizing installed copies
 
-When this repository is the installation source, synchronize changes to the current agent runtime's installed skills directory (for example `~/.codex/skills/`, `~/.dsh/skills/`, `~/.config/opencode/skills/`, or `~/.workbuddy/skills/`), and verify that installed copies match the source files by hash.
+When this repository is the installation source, synchronize changes to the current agent runtime's installed skills directory (for example `~/.codex/skills/`, `~/.dsh/skills/`, `~/.config/opencode/skills/`, `~/.workbuddy/skills/`, or `~/.gemini/config/skills/` for Antigravity), and verify that installed copies match the source files by hash.
 
-The global `AGENTS.md` is owned by `agents-md/`. After changes, run `agents-md\sync-agents.ps1` (which discovers the repository root relative to the script) to synchronize the Codex, DSH, OpenCode, and WorkBuddy runtime copies. WorkBuddy's policy is deployed to `rules/AGENTS.md`; other policy copies use `AGENTS.md`. The version 2 ownership manifest tracks per-file hashes: unmanaged files and modified stale files are preserved, and conflicting existing files block updates unless `-ForceManagedOverwrite` is explicitly supplied. Legacy v1 manifests migrate without deleting unattributable files. Runtime copies are not tracked by chezmoi.
+The global `AGENTS.md` is owned by `agents-md/`. After changes, run `agents-md\sync-agents.ps1` (which discovers the repository root relative to the script) to synchronize the Codex, DSH, OpenCode, WorkBuddy, and Antigravity runtime copies. WorkBuddy uses `rules/AGENTS.md` under its configuration root. Antigravity uses `~/.gemini/config/AGENTS.md`. The version 2 ownership manifest tracks per-file hashes: unmanaged files and modified stale files are preserved, and conflicting existing files block updates unless `-ForceManagedOverwrite` is explicitly supplied. Legacy v1 manifests migrate without deleting unattributable files. Runtime copies are not tracked by chezmoi.
 
 ## Language rules
 
