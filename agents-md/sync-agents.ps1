@@ -6,8 +6,9 @@
     Source: <RepoRoot>\agents-md\AGENTS.md, plus every <RepoRoot>\<name>\SKILL.md bundle.
     Destinations: each -DestinationRoots entry receives AGENTS.md and skills\<name>\...
 
-    Default destinations are the Codex, DSH, OpenCode, and WorkBuddy user-global
-    homes. WorkBuddy reads standing rules from <root>\rules\, so its AGENTS.md is
+    Default destinations are the Codex, DSH, OpenCode, WorkBuddy, and Antigravity
+    user-global configuration roots. Antigravity uses ~/.gemini/config. WorkBuddy
+    reads standing rules from <root>\rules\, so its AGENTS.md is
     placed at rules\AGENTS.md (see -AgentsRelativePaths); skills keep the usual
     skills\<name>\ layout. The source is copied verbatim; no harness-specific
     substitutions are applied. Files are copied only when their SHA-256 differs,
@@ -19,7 +20,8 @@
     agent-skills repository root. Default: the parent of this script's directory
 
 .PARAMETER DestinationRoots
-    One or more harness home directories. Default: the Codex, DSH, OpenCode, and WorkBuddy homes.
+    One or more harness configuration roots. Default: the Codex, DSH, OpenCode,
+    WorkBuddy, and Antigravity roots.
 
 .PARAMETER AgentsRelativePaths
     Map of destination root to an AGENTS.md path relative to that root. Roots not
@@ -35,7 +37,8 @@ param(
         (Join-Path $env:USERPROFILE '.codex'),
         (Join-Path $env:USERPROFILE '.dsh'),
         (Join-Path $env:USERPROFILE '.config\opencode'),
-        (Join-Path $env:USERPROFILE '.workbuddy')
+        (Join-Path $env:USERPROFILE '.workbuddy'),
+        (Join-Path $env:USERPROFILE '.gemini\config')
     ),
     [hashtable]$AgentsRelativePaths = @{
         (Join-Path $env:USERPROFILE '.workbuddy') = 'rules\AGENTS.md'

@@ -23,6 +23,27 @@ try {
     }
     Set-Content -LiteralPath (Join-Path $repo 'agents-md\AGENTS.md') -Value 'policy-v1' -Encoding utf8
     Set-Content -LiteralPath (Join-Path $skill 'SKILL.md') -Value 'skill-v1' -Encoding utf8
+
+    # 默认同步应写入 Antigravity 的全局配置目录，并保留用户已有的规则。
+    $profileRoot = Join-Path $root 'profile'
+    $geminiRoot = Join-Path $profileRoot '.gemini'
+    New-Item -ItemType Directory -Path $geminiRoot -Force | Out-Null
+    $existingGeminiRule = Join-Path $geminiRoot 'AGENTS.md'
+    Set-Content -LiteralPath $existingGeminiRule -Value 'personal-rule' -Encoding utf8
+    $existingGeminiHash = File-Hash $existingGeminiRule
+    $originalUserProfile = $env:USERPROFILE
+    try {
+        $env:USERPROFILE = $profileRoot
+        & $scriptPath -RepoRoot $repo | Out-Null
+    }
+    finally {
+        $env:USERPROFILE = $originalUserProfile
+    }
+    $antigravityRoot = Join-Path $geminiRoot 'config'
+    Assert-True ((File-Hash (Join-Path $antigravityRoot 'AGENTS.md')) -eq (File-Hash (Join-Path $repo 'agents-md\AGENTS.md'))) 'Antigravity policy hash mismatch'
+    Assert-True ((File-Hash (Join-Path $antigravityRoot 'skills\example-skill\SKILL.md')) -eq (File-Hash (Join-Path $skill 'SKILL.md'))) 'Antigravity skill hash mismatch'
+    Assert-True ((File-Hash $existingGeminiRule) -eq $existingGeminiHash) 'Existing Gemini rule was modified'
+
     Sync
     $installedSkill = Join-Path $target 'skills\example-skill\SKILL.md'
     $installedAgents = Join-Path $target 'AGENTS.md'

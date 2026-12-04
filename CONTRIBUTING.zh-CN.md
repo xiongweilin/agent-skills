@@ -28,9 +28,9 @@
 
 ## 同步安装副本
 
-以本仓库作为安装源时，修改后同步到当前 agent 运行时的 skills 安装目录（例如 `~/.codex/skills/`、`~/.dsh/skills/`、`~/.config/opencode/skills/`、`~/.workbuddy/skills/`），并检查安装副本与源文件一致（哈希比对）。
+以本仓库作为安装源时，修改后同步到当前 agent 运行时的 skills 安装目录（例如 `~/.codex/skills/`、`~/.dsh/skills/`、`~/.config/opencode/skills/`、`~/.workbuddy/skills/` 或 Antigravity 的 `~/.gemini/config/skills/`），并检查安装副本与源文件一致（哈希比对）。
 
-全局 `AGENTS.md` 由 `agents-md/` 持有。修改后运行 `agents-md\sync-agents.ps1`（脚本会从自身位置推导仓库根目录），一次同步 Codex、DSH、OpenCode 与 WorkBuddy 并核对哈希。WorkBuddy 将规则部署到 `rules/AGENTS.md`，其他运行时使用 `AGENTS.md`。v2 归属清单按文件记录哈希：未纳管文件和已修改的过期文件会保留；已有文件冲突时默认终止，只有显式使用 `-ForceManagedOverwrite` 才会覆盖。v1 清单迁移不会删除无法证明归属的文件。运行副本不再由 chezmoi 跟踪。
+全局 `AGENTS.md` 由 `agents-md/` 持有。修改后运行 `agents-md\sync-agents.ps1`（脚本会从自身位置推导仓库根目录），一次同步 Codex、DSH、OpenCode、WorkBuddy 和 Antigravity 并核对哈希。WorkBuddy 在其配置根目录下使用 `rules/AGENTS.md`，Antigravity 使用 `~/.gemini/config/AGENTS.md`。v2 归属清单按文件记录哈希：未纳管文件和已修改的过期文件会保留；已有文件冲突时默认终止，只有显式使用 `-ForceManagedOverwrite` 才会覆盖。v1 清单迁移不会删除无法证明归属的文件。运行副本不再由 chezmoi 跟踪。
 
 ## 语言规则
 
