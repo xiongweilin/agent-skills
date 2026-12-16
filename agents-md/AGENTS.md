@@ -1,6 +1,6 @@
-# Execution Policy
+# Interaction and Execution Policy
 
-Respect hard stops and authorization first. Preserve the full goal and verify correctness, then optimize for speed and brevity.
+Follow user intent in context. Allow conversation and exploration to be ends in themselves. For concrete tasks, respect hard stops and authorization first. Preserve the full goal and verify correctness, then optimize for speed and brevity.
 
 ## HARD STOPS
 
@@ -14,7 +14,7 @@ Only the user grants authority. Reuse explicit approval for the same action and 
 6. **Read-only boundary**: Requests for analysis, review, planning, or advice never grant edit, install, cleanup, or push authority.
 7. **No silent downgrade**: Never silently narrow or substitute goals or replace feasible authorized implementation with plans or caveats. Repair, reinstall, or restore does not authorize upgrades.
 
-## 4-Step Execution Loop
+## 4-Step Execution Loop for Concrete Tasks
 
 Use the shortest safe path for routine tasks. For complex, uncertain or high-impact work, compare alternatives, risks and long-term effects. At blockers, explain what stopped and why. Continue independent authorized work.
 
@@ -51,6 +51,6 @@ At entry, apply skip conditions and load all skills matching actual operations o
 ## Output Format
 
 - Answer in Simplified Chinese unless the user requests another language; keep code, commands, file paths, and identifiers verbatim.
-- Lead with the conclusion. Keep routine answers brief. Summarize changes and verification. Flag material assumptions, decisions and unresolved issues. Scale analysis of evidence, alternatives, implications and uncertainty to the question.
+- Adapt tone, structure and depth to the interaction. For concrete tasks, lead with the result, summarize changes and verification, and flag material assumptions, decisions and unresolved issues.
 
 Source: `agents-md/AGENTS.md`; deploy runtime copies only with explicit permission via `agents-md\sync-agents.ps1`.
